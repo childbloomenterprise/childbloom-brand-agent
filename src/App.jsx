@@ -4,12 +4,14 @@ import ReplyGenerator from './components/ReplyGenerator'
 import VisualCardGenerator from './components/VisualCardGenerator'
 import SchedulePlanner from './components/SchedulePlanner'
 import GrowthTips from './components/GrowthTips'
+import PostQueue from './components/PostQueue'
 
 const TABS = [
   { id: 'content', label: 'Content', icon: '✍️' },
   { id: 'replies', label: 'Replies', icon: '💬' },
   { id: 'visuals', label: 'Visuals', icon: '🎨' },
   { id: 'schedule', label: 'Schedule', icon: '📅' },
+  { id: 'queue', label: 'X Feed', icon: '𝕏' },
   { id: 'tips', label: 'Tips', icon: '🚀' },
 ]
 
@@ -152,6 +154,7 @@ export default function App() {
           {activeTab === 'schedule' && (
             <SchedulePlanner onSelectDay={handleScheduleSelect} />
           )}
+          {activeTab === 'queue' && <PostQueue />}
           {activeTab === 'tips' && <GrowthTips />}
         </div>
       </main>

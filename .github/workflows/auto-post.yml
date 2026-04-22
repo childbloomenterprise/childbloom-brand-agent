@@ -1,0 +1,29 @@
+name: Auto Post to X
+
+on:
+  schedule:
+    # Every 2 hours — covers 7 AM–9 PM IST (1:30 AM–3:30 PM UTC)
+    # The cron-publisher function checks IST hours before posting
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+    # Also allows manual trigger from GitHub Actions UI
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Trigger ChildBloom auto-post
+        run: |
+          response=$(curl -s -o /tmp/response.json -w "%{http_code}" \
+            -X POST "${{ secrets.APP_URL }}/api/cron-publisher" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json")
+          echo "HTTP status: $response"
+          echo "Response body:"
+          cat /tmp/response.json
+          if [ "$response" -ge 500 ]; then
+            echo "Cron publisher returned error $response"
+            exit 1
+          fi
